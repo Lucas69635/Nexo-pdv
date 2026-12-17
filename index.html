@@ -15,6 +15,65 @@ main{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:fle
 .checkout-layout{grid-template-columns:minmax(0,2.2fr) minmax(290px,.8fr);align-items:stretch}.checkout-panel{min-height:490px}.checkout-panel .panelhead h2{font-size:21px}.checkout-panel .search input{font-size:17px;padding:17px}.checkout-scroll{max-height:540px;overflow:auto}.checkout-table th{font-size:12px;padding:15px 10px}.checkout-table td{font-size:16px;padding:19px 10px}.checkout-table .sale-name b{display:block;font-size:19px;line-height:1.25}.sale-name small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.sale-qty{display:inline-block;font-size:19px;font-weight:850;color:var(--navy);white-space:nowrap}.qty-controls{display:flex;gap:5px;margin-top:7px}.qty-controls .btn{padding:5px 11px;font-size:16px}.sale-line-total b{font-size:18px}.checkout-total{position:sticky;top:12px;padding:24px}.checkout-total strong{font-size:clamp(34px,4vw,48px)}.checkout-side .panel{margin-top:14px}
 @media(max-width:850px){.checkout-layout{grid-template-columns:1fr}.checkout-total{position:static}.checkout-panel{min-height:360px}.checkout-scroll{max-height:420px}}
 @media(max-width:430px){.checkout-table th:nth-child(2),.checkout-table td:nth-child(2){display:table-cell}.checkout-table th,.checkout-table td{padding:12px 5px;font-size:12px}.checkout-table .sale-name b{font-size:14px}.sale-qty{font-size:14px}.sale-line-total b{font-size:14px}.qty-controls .btn{padding:4px 8px}.checkout-panel{padding:12px}.checkout-total strong{font-size:34px}}
+
+/* Ajuste final da frente de caixa: foco na lista e no total */
+main:has(.checkout-layout){max-width:1700px;padding:18px 22px}
+.checkout-layout{grid-template-columns:minmax(0,2.6fr) minmax(280px,.7fr);gap:14px}
+.checkout-panel{min-height:calc(100vh - 245px);display:flex;flex-direction:column}
+.checkout-scroll{flex:1;max-height:none;min-height:300px}
+.checkout-table{table-layout:fixed}
+.checkout-table th:nth-child(1),.checkout-table td:nth-child(1){width:42%}
+.checkout-table th:nth-child(2),.checkout-table td:nth-child(2){width:21%}
+.checkout-table th:nth-child(3),.checkout-table td:nth-child(3){width:17%}
+.checkout-table th:nth-child(4),.checkout-table td:nth-child(4){width:20%}
+.checkout-table .sale-name b{font-size:clamp(17px,1.6vw,23px)}
+.checkout-table td{padding-top:21px;padding-bottom:21px}
+.checkout-total{padding:26px 22px}
+.checkout-total strong{font-size:clamp(36px,4vw,54px);line-height:1.1}
+.checkout-side .panel h2{margin-bottom:14px}
+.checkout-side .tills{grid-template-columns:1fr 1fr;gap:8px}
+.checkout-side .till{padding:10px;display:block}
+.checkout-side .till .free{display:block}
+@media(max-width:850px){
+ main:has(.checkout-layout){padding:12px}
+ .checkout-layout{grid-template-columns:1fr}
+ .checkout-side{order:-1}
+ .checkout-total{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:16px 18px}
+ .checkout-total>span:first-child{grid-column:1}
+ .checkout-total strong{grid-column:2;grid-row:1/3;font-size:clamp(30px,8vw,42px);margin:0}
+ .checkout-total>span:nth-child(3){grid-column:1}
+ .checkout-total .actions{grid-column:1/-1;margin-top:10px}
+ .checkout-side>.panel{margin-top:9px;padding:12px}
+ .checkout-side>.panel h2{font-size:14px}
+ .checkout-side .tills{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .checkout-side .till{padding:8px;font-size:10px}
+ .checkout-panel{min-height:60vh;padding:14px}
+ .checkout-scroll{min-height:40vh;max-height:58vh;overflow:auto}
+}
+@media(max-width:520px){
+ .checkout-panel .panelhead{align-items:flex-start}
+ .checkout-panel .panelhead h2{font-size:18px}
+ .checkout-panel .panelhead .pill{font-size:9px;padding:6px 8px}
+ .checkout-panel .search{flex-direction:row;gap:6px}
+ .checkout-panel .search input{font-size:14px;padding:13px 10px}
+ .checkout-panel .search .btn{font-size:12px;padding:10px}
+ .checkout-table th{font-size:9px;letter-spacing:0;padding:10px 3px}
+ .checkout-table td{padding:14px 3px;font-size:12px}
+ .checkout-table th:nth-child(1),.checkout-table td:nth-child(1){width:39%}
+ .checkout-table th:nth-child(2),.checkout-table td:nth-child(2){width:23%}
+ .checkout-table th:nth-child(3),.checkout-table td:nth-child(3){width:17%}
+ .checkout-table th:nth-child(4),.checkout-table td:nth-child(4){width:21%}
+ .checkout-table .sale-name b{font-size:13px;overflow-wrap:anywhere}
+ .sale-name small{font-size:9px;overflow-wrap:anywhere}
+ .sale-qty{font-size:13px}
+ .qty-controls{gap:3px}
+ .qty-controls .btn{font-size:13px;padding:4px 7px}
+ .sale-line-total b{font-size:13px}
+ .checkout-total .actions .btn{font-size:12px;padding:11px 6px}
+ .checkout-side .till b{font-size:9px}
+ .checkout-side .till .free{font-size:8px}
+ .checkout-scroll{min-height:45vh;max-height:56vh}
+}
 </style></head>
 <body>
 <header><div class="brand"><div class="mark">N</div><div>NEXO <small>PDV • VAREJO INTELIGENTE</small></div></div><div class="status"><i class="dot"></i> AMBIENTE DE DEMONSTRAÇÃO</div></header>
