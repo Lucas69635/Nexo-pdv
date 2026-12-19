@@ -101,6 +101,9 @@ const sample=[{code:'7891000100103',name:'Arroz Tipo 1 5kg',price:27.9,cost:22,s
 let products=JSON.parse(localStorage.getItem('nexo_demo_products')||'null')||sample;let customers=JSON.parse(localStorage.getItem('nexo_demo_customers')||'[]');let demoSales=JSON.parse(localStorage.getItem('nexo_demo_sales')||'[]');let cart=[];let sales=demoSales.length;let current='home';
 const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function save(){localStorage.setItem('nexo_demo_products',JSON.stringify(products));localStorage.setItem('nexo_demo_customers',JSON.stringify(customers));localStorage.setItem('nexo_demo_sales',JSON.stringify(demoSales))}
+// Produtos simples de teste: adiciona sem apagar nem duplicar os cadastros existentes.
+const testCandies=[{code:'TESTE-BALA-001',name:'Bala sortida (unidade)',price:0.25,cost:0.10,stock:200,unit:'UN',category:'Outros',sector:'Mercearia'},{code:'TESTE-PIRULITO-001',name:'Pirulito (unidade)',price:0.50,cost:0.20,stock:100,unit:'UN',category:'Outros',sector:'Mercearia'},{code:'TESTE-CHICLETE-001',name:'Chiclete (unidade)',price:0.35,cost:0.15,stock:100,unit:'UN',category:'Outros',sector:'Mercearia'}];
+let candiesAdded=false;testCandies.forEach(item=>{if(!products.some(p=>p.code===item.code)){products.push(item);candiesAdded=true}});if(candiesAdded)save();
 function notify(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display='none',2600)}
 function go(page){current=page;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));renderPage();window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
